@@ -8,13 +8,8 @@ body{
     justify-content: center;
     align-items: center;
     background: #687aac;
-    color: white;
 }
 
-img{
-    width: 100%;
-    object-fit:cover
-}
 
 input[type="radio"]{
     display: none;
@@ -25,62 +20,138 @@ input[type="radio"]{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    max-height: 45rem;
-    max-width: 45rem;
-
-
-
+    width: 90%;
+    max-width: 50rem;
     background-color: rgba(27, 56, 133, 0.77);
-    border: 0.2rem solid black;
-    border-radius: 1rem;
-    overflow: hidden;
+    border: 0.3rem solid black;
+    border-radius: 1.3rem;
 }
 
-.wraper{
+.slider-container {
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
+    flex-direction: column;
     gap: 1rem;
-    max-width: 50rem;
+    max-width: 45rem;
     width: 100%;
-    height: 90%;
-    margin: 0 1rem;
+    margin-inline: auto;
+    padding: 2rem;
+
+.slider-content{
+    width: 100%;
     overflow: hidden;
-    padding: 0 1rem;
+}
+.slides{
+    width: 400%;
+    display: flex;
+    transition: 0.8s ease;
+}
+
+}
+.slides img{
+    width: 25%;
+    height: auto;
+    object-fit: cover;
 }
 
 .controls{
+    margin: 1rem;
     display: flex;
     justify-content: space-between;
-
-    width:95%
+    width:90%
 }
 
-.buttons{
+.caption1{
+    transition: 0.1s ease;
+    visibility: hidden;
+}
+.caption2{
+    transition: 0.1s ease;
+    visibility: hidden;
+}
+.caption3{
+    transition: 0.1s ease;
+    visibility: hidden;
+}
+.caption4{
+    transition: 0.1s ease;
+    visibility: hidden;
+}
+
+.labels {
     display: flex;
-    justify-content: center;
+    width: 8rem;
+    height: 1rem;
     gap: 1rem;
 }
-.slide-label{
-    display: flex;
+label{
 
-    justify-content: center;
-    align-items: center;
-
-}
-.slide-button{
     background-color: white;
     border-radius: 50%;
     border: white 0.1rem solid;
     width: 1rem;
     height: 1rem;
+    cursor: pointer;
+    transition: 0.9s;
 }
 
-.slide-button:hover{
+
+label:hover{
     background-color: lightblue;
     border:lightblue ;
 }
 
-input[type="radio"]:checked ~ .slide-button{
-    background-color: transparent;
+
+
+.slider-container:has(#first-slide:checked) ~ .controls label[for="first-slide"]{
+    background: orange;
+    color: orange;
+    border: black 0.1rem solid;
+}
+.slider-container:has(#second-slide:checked) ~ .controls label[for="second-slide"]{
+    background: orange;
+    color: orange;
+    border: black 0.1rem solid;
+}
+.slider-container:has(#third-slide:checked) ~ .controls label[for="third-slide"]{
+    background: orange;
+    color: orange;
+    border: black 0.1rem solid;
+}
+.slider-container:has(#fourth-slide:checked) ~ .controls  label[for="fourth-slide"]{
+    background: orange;
+    color: orange;
+    border: black 0.1rem solid;
+}
+
+
+#second-slide:checked ~ .slider-content .slides {
+    transform: translateX(-25%);
+}
+
+#third-slide:checked~ .slider-content .slides {
+    transform: translateX(-50%);
+}
+
+#fourth-slide:checked ~.slider-content .slides {
+    transform: translateX(-75%);
+}
+
+.slider-container:has(#first-slide:checked) ~ .controls .caption1 {
+    visibility: visible;
+
+}
+.slider-container:has(#second-slide:checked) ~ .controls .caption2{
+    visibility: visible;
+
+    transform: translateY(-100%);
+}
+.slider-container:has(#third-slide:checked) ~ .controls .caption3{
+    visibility: visible;
+
+    transform: translateY(-200%);
+}
+.slider-container:has(#fourth-slide:checked) ~ .controls .caption4{
+    visibility: visible;
+
+    transform: translateY(-300%);
 }
